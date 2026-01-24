@@ -1,0 +1,19 @@
+echo "Pre-commit checks..."
+
+# Convex codegen first (ensures types are up to date)
+echo "Running Convex codegen..."
+npx convex codegen || exit 1
+
+# lint-staged (runs ESLint --fix on staged .ts/.tsx files only)
+echo "Running lint-staged..."
+npx lint-staged || exit 1
+
+# Type checking
+echo "Checking types..."
+npx tsc --noEmit || exit 1
+
+# Tests with coverage (70% threshold enforced in vitest.config.ts)
+echo "Running tests with coverage..."
+npm run test -- --run --coverage || exit 1
+
+echo "All checks passed!"

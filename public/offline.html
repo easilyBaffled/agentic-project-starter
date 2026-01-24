@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline - Meal Planner</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        color: #166534;
+        padding: 1rem;
+        text-align: center;
+      }
+      .container {
+        max-width: 400px;
+      }
+      .icon {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 1.5rem;
+      }
+      h1 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+      }
+      p {
+        color: #15803d;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+      }
+      .retry-btn {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        background-color: #16a34a;
+        color: white;
+        border: none;
+        border-radius: 0.5rem;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background-color 0.2s;
+      }
+      .retry-btn:hover {
+        background-color: #15803d;
+      }
+      .tip {
+        margin-top: 2rem;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <svg class="icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="36" stroke="#16a34a" stroke-width="4" fill="none" />
+        <path d="M25 40h30M40 25v30" stroke="#16a34a" stroke-width="4" stroke-linecap="round" transform="rotate(45 40 40)" />
+      </svg>
+      <h1>You're offline</h1>
+      <p>
+        It looks like you've lost your internet connection.
+        Don't worry - your shopping list is still available if you've viewed it before.
+      </p>
+      <button class="retry-btn" onclick="window.location.reload()">
+        Try again
+      </button>
+      <div class="tip">
+        <strong>Tip:</strong> Visit your shopping list while online to cache it for offline use.
+      </div>
+    </div>
+  </body>
+</html>

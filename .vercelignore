@@ -1,0 +1,13 @@
+# Beads issue tracker (local only)
+.beads/
+
+# Ralph autonomous agent
+.ralph/
+
+# Playwright
+.playwright-mcp/
+playwright-report/
+test-results/
+
+# E2E tests
+e2e/

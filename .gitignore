@@ -1,0 +1,44 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Ralph autonomous agent
+.ralph/debug/
+.ralph/generated_prompt.md
+.ralph/output.tmp
+.ralph/progress.txt
+.ralph/ralph.log
+
+# Playwright test output
+playwright-report/
+test-results/
+.playwright-mcp/
+
+node_modules
+dist
+dist-ssr
+dev-dist
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.vercel
+
+*storybook.log
+storybook-static
+
+# Test Coverage
+coverage/
