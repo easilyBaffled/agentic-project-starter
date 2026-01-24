@@ -13,9 +13,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icon.svg'],
       manifest: {
-        name: 'Meal Planner',
-        short_name: 'Meals',
-        description: 'AI-assisted meal planning with offline shopping lists',
+        name: 'My App',
+        short_name: 'App',
+        description: 'Full-stack React + Convex starter with authentication',
         theme_color: '#16a34a',
         background_color: '#ffffff',
         display: 'standalone',

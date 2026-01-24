@@ -65,13 +65,15 @@ describe('LandingPage', () => {
     it('renders the heading', () => {
       renderWithRouter(<LandingPage />)
 
-      expect(screen.getByRole('heading', { name: /meal planner/i })).toBeInTheDocument()
+      expect(screen.getByRole('heading', { name: /welcome to your app/i })).toBeInTheDocument()
     })
 
     it('renders value proposition text', () => {
       renderWithRouter(<LandingPage />)
 
-      expect(screen.getByText(/plan your family's meals with less stress/i)).toBeInTheDocument()
+      expect(
+        screen.getByText(/a full-stack starter with auth, testing, and AI-assisted development/i)
+      ).toBeInTheDocument()
     })
 
     it('renders Get Started button linking to /signup', () => {
@@ -101,11 +103,10 @@ describe('LandingPage', () => {
     it('renders app name in header', () => {
       renderWithRouter(<LandingPage />)
 
-      // The header contains the app name - check that we have both header and h1 versions
-      const mealPlannerElements = screen.getAllByText('Meal Planner')
-      expect(mealPlannerElements).toHaveLength(2)
-      // First one is in the header, second is the h1
-      expect(mealPlannerElements[0]).toHaveClass('text-lg')
+      // The header contains the app name
+      const myAppElements = screen.getAllByText('My App')
+      expect(myAppElements).toHaveLength(1)
+      expect(myAppElements[0]).toHaveClass('text-lg')
     })
 
     it('does not redirect when not authenticated', () => {
@@ -149,7 +150,7 @@ describe('LandingPage', () => {
 
       renderWithRouter(<LandingPage />)
 
-      expect(screen.queryByRole('heading', { name: /meal planner/i })).not.toBeInTheDocument()
+      expect(screen.queryByRole('heading', { name: /welcome to your app/i })).not.toBeInTheDocument()
     })
   })
 })

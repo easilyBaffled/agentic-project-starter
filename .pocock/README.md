@@ -41,14 +41,14 @@ A streamlined autonomous issue processor inspired by [Matt Pocock's approach](ht
 
 ```bash
 ./.pocock/once.sh
-./.pocock/once.sh --epic meal-planner-xyz
+./.pocock/once.sh --epic project-xyz
 ```
 
 ### Multiple iterations (local)
 
 ```bash
 ./.pocock/loop.sh 10
-./.pocock/loop.sh 5 --epic meal-planner-xyz
+./.pocock/loop.sh 5 --epic project-xyz
 ```
 
 ### Alternative loops
@@ -74,7 +74,7 @@ A streamlined autonomous issue processor inspired by [Matt Pocock's approach](ht
 
 ```bash
 ./.pocock/afk.sh 20
-./.pocock/afk.sh 10 --epic meal-planner-xyz
+./.pocock/afk.sh 10 --epic project-xyz
 ```
 
 See: [Docker Sandboxes docs](https://docs.docker.com/ai/sandboxes/claude-code/)

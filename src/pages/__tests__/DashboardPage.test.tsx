@@ -121,7 +121,7 @@ describe('DashboardPage', () => {
 
       renderWithRouter(<DashboardPage />)
 
-      expect(screen.getByText(/your meal planning dashboard is coming soon/i)).toBeInTheDocument()
+      expect(screen.getByText(/your dashboard is coming soon/i)).toBeInTheDocument()
     })
 
     it('displays email in header', () => {
@@ -143,7 +143,7 @@ describe('DashboardPage', () => {
       renderWithRouter(<DashboardPage />)
 
       const header = document.querySelector('header')
-      expect(header).toHaveTextContent('Meal Planner')
+      expect(header).toHaveTextContent('My App')
     })
   })
 

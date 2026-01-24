@@ -54,7 +54,7 @@ export function DashboardPage() {
     <div className="min-h-screen flex flex-col">
       {/* Header */}
       <header className="px-4 py-3 sm:px-6 lg:px-8 flex justify-between items-center border-b">
-        <span className="font-semibold">Meal Planner</span>
+        <span className="font-semibold">My App</span>
         <span className="text-sm text-muted-foreground">{appUser?.email ?? 'User'}</span>
       </header>
 
@@ -73,7 +73,7 @@ export function DashboardPage() {
             </p>
           )}
 
-          <p className="text-muted-foreground">Your meal planning dashboard is coming soon.</p>
+          <p className="text-muted-foreground">Your dashboard is coming soon.</p>
 
           <Button variant="outline" onClick={handleLogout}>
             Logout

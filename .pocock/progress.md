@@ -10,83 +10,7 @@ This file maintains context between autonomous iterations.
 <!-- This section is a rolling window - keep only the last 3 entries -->
 <!-- Move older entries to the Archive section below -->
 
-### 2026-01-24: meal-planner-667 - Configure PWA with vite-plugin-pwa
-
-**Done:**
-
-- Installed vite-plugin-pwa package
-- Created public/ directory with icon.svg and favicon.svg
-- Updated vite.config.ts with PWA plugin configuration
-- Created offline.html fallback page
-- Updated index.html with PWA meta tags and proper app title
-
-**Key decisions:**
-
-- SVG icons (not PNG) for scalability - single icon.svg works for 192x192 and 512x512
-- registerType: 'autoUpdate' - service worker updates automatically
-- NetworkFirst for Convex API - prioritizes fresh data, falls back to cache after 3s timeout
-- CacheFirst for Google Fonts webfonts (1 year), StaleWhileRevalidate for stylesheets
-- navigateFallback: 'offline.html' - shows friendly offline page when uncached route accessed offline
-- Green theme (#16a34a) matches app color scheme
-
-**Files changed:**
-
-- vite.config.ts (modified - added VitePWA plugin)
-- index.html (modified - PWA meta tags, app title, icon links)
-- public/icon.svg (new - app icon)
-- public/favicon.svg (new - favicon)
-- public/offline.html (new - offline fallback page)
-- package.json (added vite-plugin-pwa)
-
----
-
-### 2026-01-24: meal-planner-2ns - Add date utilities with date-fns
-
-**Done:**
-
-- Installed date-fns package
-- Created src/lib/dates.ts with comprehensive date utilities
-- Created src/lib/**tests**/dates.test.ts with 33 unit tests
-
-**Key decisions:**
-
-- Week starts on Monday (weekStartsOn: 1) - standard for meal planning
-- Added extra utilities beyond spec: getWeekDates, formatWeekday, formatWeekRange, isDateInWeek
-- formatDateRange smart formatting: same month shares month name, cross-year shows both years
-- formatRelativeDate takes optional baseDate param for testability
-- All functions pure and tree-shakeable
-
-**Files changed:**
-
-- src/lib/dates.ts (new)
-- src/lib/**tests**/dates.test.ts (new)
-- package.json (added date-fns)
-
----
-
-### 2026-01-24: meal-planner-jei - Add Prettier for code formatting
-
-**Done:**
-
-- Installed prettier package
-- Created .prettierrc with project config (no semi, single quotes, 100 printWidth)
-- Created .prettierignore excluding node_modules, dist, coverage, .convex, convex/\_generated
-- Added "format" script to package.json
-- Updated lint-staged to run prettier before eslint on ts/tsx, and on json/md/css/html
-- Formatted entire codebase with prettier
-
-**Key decisions:**
-
-- Prettier runs BEFORE eslint in lint-staged (format first, then lint)
-- Extended lint-staged to also format json/md/css/html files (not just ts/tsx)
-- Config matches common React conventions: no semicolons, single quotes, trailing commas
-
-**Files changed:**
-
-- .prettierrc (new)
-- .prettierignore (new)
-- package.json (modified - added format script, updated lint-staged)
-- Multiple source files reformatted by prettier
+<!-- No iterations yet - this is a fresh starter project -->
 
 ---
 
@@ -118,7 +42,7 @@ Patterns, gotchas, and decisions that affect future work:
 ### Date Utilities
 
 - date-fns is tree-shakeable - only import functions you need
-- Week starts on Monday (weekStartsOn: 1) for meal planning context
+- Week starts on Monday (weekStartsOn: 1) by default
 - src/lib/dates.ts has all date helpers: getWeekBoundaries, formatDate, formatRelativeDate, etc.
 - formatRelativeDate accepts optional baseDate for deterministic testing
 - getWeekDates returns array of 7 Date objects (Mon-Sun) for calendar rendering
