@@ -4,11 +4,12 @@ Ralph doesn't need to work through a feature backlog. These are alternative prom
 
 ## Available Loops
 
-| Loop          | Purpose                | Use When               |
-| ------------- | ---------------------- | ---------------------- |
-| `coverage.md` | Increase test coverage | Tests are sparse       |
-| `entropy.md`  | Clean up code smells   | Codebase needs tidying |
-| `lint.md`     | Fix linting errors     | Many lint warnings     |
+| Loop               | Purpose                | Use When                    |
+| ------------------ | ---------------------- | --------------------------- |
+| `coverage.md`      | Increase test coverage | Tests are sparse            |
+| `entropy.md`       | Clean up code smells   | Codebase needs tidying      |
+| `lint.md`          | Fix linting errors     | Many lint warnings          |
+| `../planning/*.md` | Planning role prompts  | Running PRD/review workflow |
 
 ## Usage
 
@@ -20,6 +21,9 @@ cat .pocock/loops/coverage.md | claude --dangerously-skip-permissions
 
 # Or use the loop script with a custom prompt
 ./.pocock/loop-custom.sh 10 .pocock/loops/entropy.md
+
+# Planning prompt in a loop
+./.pocock/loop-custom.sh 3 .pocock/planning/facilitator.md
 ```
 
 ## Creating Your Own

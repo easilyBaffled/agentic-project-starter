@@ -25,15 +25,18 @@ A streamlined autonomous issue processor inspired by [Matt Pocock's approach](ht
 
 ## Files
 
-| File             | Purpose                                               |
-| ---------------- | ----------------------------------------------------- |
-| `prompt.md`      | Main instructions (minimal, focused)                  |
-| `progress.md`    | Rolling context - learnings, roadblocks, decisions    |
-| `once.sh`        | Run single iteration                                  |
-| `loop.sh`        | Run multiple iterations locally                       |
-| `loop-custom.sh` | Run alternative prompts in a loop                     |
-| `afk.sh`         | Run in Docker sandbox (requires Docker Desktop 4.50+) |
-| `loops/`         | Alternative loop prompts                              |
+| File             | Purpose                                                |
+| ---------------- | ------------------------------------------------------ |
+| `prompt.md`      | Main instructions (minimal, focused)                   |
+| `progress.md`    | Rolling context - learnings, roadblocks, decisions     |
+| `once.sh`        | Run single iteration                                   |
+| `loop.sh`        | Run multiple iterations locally                        |
+| `loop-custom.sh` | Run alternative prompts in a loop                      |
+| `afk.sh`         | Run in Docker sandbox (requires Docker Desktop 4.50+)  |
+| `plan-once.sh`   | Run one planning-role prompt                           |
+| `plan-flow.sh`   | Guided PRD → review → planning flow                    |
+| `planning/`      | Prompt pack for Facilitator/Architect/QA/Stack/Planner |
+| `loops/`         | Alternative loop prompts                               |
 
 ## Usage
 
@@ -49,6 +52,32 @@ A streamlined autonomous issue processor inspired by [Matt Pocock's approach](ht
 ```bash
 ./.pocock/loop.sh 10
 ./.pocock/loop.sh 5 --epic project-xyz
+```
+
+### Planning prompt pack (new-project workflow)
+
+Run a single planning role:
+
+```bash
+./.pocock/plan-once.sh facilitator
+./.pocock/plan-once.sh architect
+./.pocock/plan-once.sh qa
+./.pocock/plan-once.sh stack
+./.pocock/plan-once.sh planner
+./.pocock/plan-once.sh orchestrator
+```
+
+Run the guided sequence:
+
+```bash
+./.pocock/plan-flow.sh
+```
+
+Loop on any planning prompt for iterative refinement:
+
+```bash
+./.pocock/loop-custom.sh 3 .pocock/planning/facilitator.md
+./.pocock/loop-custom.sh 2 .pocock/planning/orchestrator.md
 ```
 
 ### Alternative loops
@@ -146,3 +175,23 @@ Start with HITL to learn and refine. Go AFK once you trust your prompt.
 - [11 Tips For AI Coding With Ralph Wiggum](https://www.aihero.dev/tips-for-ai-coding-with-ralph-wiggum)
 - [Getting Started With Ralph](https://www.aihero.dev/getting-started-with-ralph)
 - [Docker Sandboxes for Claude Code](https://docs.docker.com/ai/sandboxes/claude-code/)
+
+## Planning Prompt Pack
+
+The `planning/` folder contains reusable role prompts:
+
+- `facilitator.md` - back-and-forth PRD creation
+- `architect.md` - technical specification review
+- `qa.md` - high-level testing strategy
+- `stack.md` - tech stack validation
+- `planner.md` - Beads epic/task generation
+- `orchestrator.md` - combined workflow prompt
+
+Recommended run order:
+
+1. Facilitator
+2. Architect + QA + Stack
+3. User review
+4. Planner
+
+These prompts are designed to align with existing project constraints, test commands, and issue philosophy in `docs/TESTING.md` and `docs/ISSUE-PHILOSOPHY.md`.

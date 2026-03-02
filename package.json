@@ -19,7 +19,14 @@
     "prepare": "husky",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "plan:flow": "./.pocock/plan-flow.sh",
+    "plan:facilitator": "./.pocock/plan-once.sh facilitator",
+    "plan:architect": "./.pocock/plan-once.sh architect",
+    "plan:qa": "./.pocock/plan-once.sh qa",
+    "plan:stack": "./.pocock/plan-once.sh stack",
+    "plan:planner": "./.pocock/plan-once.sh planner",
+    "plan:orchestrator": "./.pocock/plan-once.sh orchestrator"
   },
   "dependencies": {
     "@convex-dev/better-auth": "^0.10.10",

@@ -29,10 +29,12 @@ npx convex dev
 ```
 
 Follow prompts to:
+
 - Log in to Convex (creates account if needed)
 - Create new project (note your project name)
 
 After setup, you'll see your URLs:
+
 - **Convex URL**: `https://your-project-123.convex.cloud`
 - **Site URL**: `https://your-project-123.convex.site`
 
@@ -44,11 +46,11 @@ Go to [dashboard.convex.dev](https://dashboard.convex.dev) → Your Project → 
 
 Set these 3 variables:
 
-| Variable | Value | Description |
-|----------|-------|-------------|
-| `BETTER_AUTH_SECRET` | `openssl rand -base64 32` (run in terminal) | Auth encryption key |
-| `SITE_URL` | `https://your-project-123.convex.site` | Your Convex site URL |
-| `FRONTEND_URL` | `http://localhost:5173` | Where auth redirects to |
+| Variable             | Value                                       | Description             |
+| -------------------- | ------------------------------------------- | ----------------------- |
+| `BETTER_AUTH_SECRET` | `openssl rand -base64 32` (run in terminal) | Auth encryption key     |
+| `SITE_URL`           | `https://your-project-123.convex.site`      | Your Convex site URL    |
+| `FRONTEND_URL`       | `http://localhost:5173`                     | Where auth redirects to |
 
 #### Local Development (.env.local)
 
@@ -64,10 +66,10 @@ VITE_CONVEX_SITE_URL=https://your-project-123.convex.site
 
 In Vercel Dashboard → Project → Settings → Environment Variables:
 
-| Variable | Value |
-|----------|-------|
-| `VITE_CONVEX_URL` | `https://your-project-123.convex.cloud` |
-| `VITE_CONVEX_SITE_URL` | `https://your-project-123.convex.site` |
+| Variable               | Value                                   |
+| ---------------------- | --------------------------------------- |
+| `VITE_CONVEX_URL`      | `https://your-project-123.convex.cloud` |
+| `VITE_CONVEX_SITE_URL` | `https://your-project-123.convex.site`  |
 
 Also update Convex `FRONTEND_URL` to your Vercel domain:
 
@@ -97,13 +99,13 @@ Visit http://localhost:5173 - you should see the landing page with working signu
 
 ## Environment Variables Summary
 
-| Variable | Where | Example |
-|----------|-------|---------|
-| `BETTER_AUTH_SECRET` | Convex Dashboard | `abc123...` (32+ random chars) |
-| `SITE_URL` | Convex Dashboard | `https://xxx.convex.site` |
-| `FRONTEND_URL` | Convex Dashboard | `http://localhost:5173` or Vercel URL |
-| `VITE_CONVEX_URL` | .env.local + Vercel | `https://xxx.convex.cloud` |
-| `VITE_CONVEX_SITE_URL` | .env.local + Vercel | `https://xxx.convex.site` |
+| Variable               | Where               | Example                               |
+| ---------------------- | ------------------- | ------------------------------------- |
+| `BETTER_AUTH_SECRET`   | Convex Dashboard    | `abc123...` (32+ random chars)        |
+| `SITE_URL`             | Convex Dashboard    | `https://xxx.convex.site`             |
+| `FRONTEND_URL`         | Convex Dashboard    | `http://localhost:5173` or Vercel URL |
+| `VITE_CONVEX_URL`      | .env.local + Vercel | `https://xxx.convex.cloud`            |
+| `VITE_CONVEX_SITE_URL` | .env.local + Vercel | `https://xxx.convex.site`             |
 
 ---
 
@@ -132,6 +134,34 @@ bd create "Add schema for X" --parent <epic-id> --acceptance "- [ ] Criterion 1\
 
 See `docs/ISSUE-PHILOSOPHY.md` for issue creation guidelines.
 
+### Planning Workflow Prompt Pack
+
+This starter also includes a prompt pack for PRD-first planning in `.pocock/planning/`:
+
+```bash
+# Run one planning role
+./.pocock/plan-once.sh facilitator
+./.pocock/plan-once.sh architect
+./.pocock/plan-once.sh qa
+./.pocock/plan-once.sh stack
+./.pocock/plan-once.sh planner
+
+# Run guided sequence (Facilitator -> Architect -> QA -> Stack)
+./.pocock/plan-flow.sh
+
+# Iterate on a planning prompt in a loop
+./.pocock/loop-custom.sh 3 .pocock/planning/facilitator.md
+```
+
+Prompt files:
+
+- `.pocock/planning/facilitator.md`
+- `.pocock/planning/architect.md`
+- `.pocock/planning/qa.md`
+- `.pocock/planning/stack.md`
+- `.pocock/planning/planner.md`
+- `.pocock/planning/orchestrator.md`
+
 ## Commands
 
 ```bash
@@ -154,6 +184,14 @@ bd ready                 # Find available work
 bd show <id>             # View issue details
 bd close <id>            # Complete work
 bd sync                  # Sync with git
+
+# Planning Workflow
+npm run plan:flow        # Guided PRD -> reviews flow
+npm run plan:facilitator # PRD conversation prompt
+npm run plan:architect   # Architecture review prompt
+npm run plan:qa          # QA strategy prompt
+npm run plan:stack       # Stack review prompt
+npm run plan:planner     # Generate Beads epics/tasks prompt
 ```
 
 ## Documentation
@@ -163,6 +201,7 @@ bd sync                  # Sync with git
 - `docs/FORMS.md` - Form patterns with react-hook-form + zod
 - `docs/CODE-STYLE.md` - Code style and conventions
 - `docs/ISSUE-PHILOSOPHY.md` - How to create issues for AI development
+- `docs/PLANNING-WORKFLOW.md` - PRD conversation + review + backlog workflow
 
 ## License
 
